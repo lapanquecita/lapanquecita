@@ -9,23 +9,7 @@ import plotly.graph_objects as go
 from statsmodels.tsa.seasonal import STL
 
 
-NOMBRES = {
-    "Ciudad De México": "Ciudad de México",
-    "Tuxtla Gutierrez (Angel Albino Corzo)": "Tuxtla Gutiérrez",
-    "San Cristobal De Las Casas": "San Cristóbal de las Casas",
-    "San Jose Del Cabo": "San José del Cabo",
-    "Merida": "Mérida",
-    "Bajio": "Bajío",
-    "Santa Lucía": "Santa Lucía (AIFA)",
-    "Culiacan": "Culiacán",
-    "Minatitlan": "Minatitlán",
-    "Torreon": "Torreón",
-    "San Luis Potosi": "San Luis Potosí",
-    "Cancun": "Cancún",
-    "Cd. Del Carmen": "Cd. del Carmen",
-    "Mazatlan": "Mazatlán",
-    "Cd. Juarez": "Cd. Juárez",
-}
+NOMBRES = {"Santa Lucía": "Santa Lucía (AIFA)"}
 
 
 def main():
@@ -67,8 +51,7 @@ def main():
     pasajeros = pasajeros.tail(meses)
     operaciones = operaciones.tail(meses)
 
-    # Limpiamos el nombre del aeropuerto, ya que algunos no vienen con acentos.
-    aeropuerto = aeropuerto.title()
+    # Si el aeropuerto elegido es Santa Lucía, le agregamos el contexto de AIFA.
     aeropuerto = NOMBRES.get(aeropuerto, aeropuerto)
 
     # Vamos a crear 4 gráficas de linea, estas serán para pasajeros
@@ -142,7 +125,8 @@ def graficar(df, df_tendencia, aeropuerto, tipo, origen):
         ticks="outside",
         ticklen=10,
         zeroline=False,
-        tickcolor="#FFFFFF",
+        tickcolor="#EEEEEE",
+        linecolor="#EEEEEE",
         linewidth=2,
         showline=True,
         gridwidth=0.5,
@@ -157,7 +141,8 @@ def graficar(df, df_tendencia, aeropuerto, tipo, origen):
         separatethousands=True,
         ticks="outside",
         ticklen=10,
-        tickcolor="#FFFFFF",
+        tickcolor="#EEEEEE",
+        linecolor="#EEEEEE",
         linewidth=2,
         showgrid=True,
         gridwidth=0.5,
@@ -197,7 +182,7 @@ def graficar(df, df_tendencia, aeropuerto, tipo, origen):
                 yref="paper",
                 xanchor="left",
                 yanchor="top",
-                text="Fuente: AFAC (2026)",
+                text="Fuente: AFAC (2027)",
             ),
             dict(
                 x=0.5,
